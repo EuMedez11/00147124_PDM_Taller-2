@@ -24,41 +24,27 @@ import com.example.taller2.components.CardRestaurants
 import com.example.taller2.screen.home.RestaurantHomeViewModel
 
 @Composable
-fun SearchScreen(
-
-    viewModel: SearchViewModel = viewModel(),
-
-    SearchonBack: () -> Unit,
-
-    navigationToDetailRestaurant: (Int) -> Unit
-
+fun SearchScreen(viewModel: SearchViewModel = viewModel(),
+                 SearchonBack: () -> Unit,
+                 navigationToDetailRestaurant: (Int) -> Unit
 ) {
 
-    val restaurants by
-    viewModel.restaurants.collectAsState()
+    val restaurants by viewModel.restaurants.collectAsState()
+    val loading by viewModel.loading.collectAsState()
+    var searchQuery by remember { mutableStateOf("")
 
-    val loading by
-    viewModel.loading.collectAsState()
-
-    var searchQuery by remember {
-        mutableStateOf("")
     }
-
     LaunchedEffect(Unit) {
 
         viewModel.loadRestaurants()
     }
 
-    val filteredRestaurants =
-        restaurants.filter { restaurant ->
+    val filteredRestaurants = restaurants.filter { restaurant ->
 
-            restaurant?.name?.contains(
-                searchQuery,
+            restaurant?.name?.contains(searchQuery,
                 ignoreCase = true
             ) == true ||
-
                     restaurant?.menu?.any { dish ->
-
                         dish.name.contains(
                             searchQuery,
                             ignoreCase = true

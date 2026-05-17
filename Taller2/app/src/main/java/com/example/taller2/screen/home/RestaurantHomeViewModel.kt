@@ -13,13 +13,10 @@ import kotlinx.coroutines.launch
 class RestaurantHomeViewModel : ViewModel() {
 
     private val restaurantRepository: RestaurantRepository = RestaurantApiRepository()
-
     private val _restaurants = MutableStateFlow<List<Restaurant?>>(listOf())
     val restaurants = _restaurants.asStateFlow()
-
     private val _loading = MutableStateFlow<Boolean>(false)
     val loading = _loading.asStateFlow()
-
     fun loadRestaurants() {
         viewModelScope.launch {
             _loading.value = true

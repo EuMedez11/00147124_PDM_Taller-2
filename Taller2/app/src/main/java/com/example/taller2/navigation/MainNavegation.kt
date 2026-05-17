@@ -11,9 +11,7 @@ import com.example.taller2.screen.search.SearchScreen
 
 @Composable
 fun MainNavegation() {
-
-    val backStack =
-        rememberNavBackStack(Router.HomeListaRestaurant)
+    val backStack = rememberNavBackStack(Router.HomeListaRestaurant)
 
     NavDisplay(
 
@@ -37,9 +35,7 @@ fun MainNavegation() {
             entry<Router.DetalleRestaurant> {
 
                 RestaurantDetailScreen(
-
                     restaurantId = it.id,
-
                     RestaurantonToBack = {backStack.removeLastOrNull() }
                 )
             }
@@ -47,9 +43,7 @@ fun MainNavegation() {
             entry<Router.BusquedaGeneral> {
 
                 SearchScreen(
-
                     SearchonBack = {backStack.removeLastOrNull() },
-
                     navigationToDetailRestaurant = { id -> backStack.add(Router.DetalleRestaurant(id))
                     }
                 )

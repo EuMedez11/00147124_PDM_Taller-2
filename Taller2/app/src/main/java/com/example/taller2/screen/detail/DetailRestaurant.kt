@@ -29,12 +29,10 @@ import com.example.taller2.components.DishItem
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun RestaurantDetailScreen(
-    restaurantId: Int,
+fun RestaurantDetailScreen(restaurantId: Int,
     viewModel: DetailViewModel = viewModel(),
     RestaurantonToBack: () -> Unit
 ) {
-
     val restaurant by viewModel.restaurant.collectAsState()
     val loading by viewModel.loading.collectAsState()
 

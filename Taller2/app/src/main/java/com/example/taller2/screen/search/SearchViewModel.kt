@@ -11,16 +11,11 @@ import kotlinx.coroutines.launch
 
 class SearchViewModel : ViewModel() {
     private val restaurantRepository: RestaurantRepository = RestaurantApiRepository()
-    private val _restaurants =
-        MutableStateFlow<List<Restaurant?>>(emptyList())
-
+    private val _restaurants = MutableStateFlow<List<Restaurant?>>(emptyList())
     val restaurants = _restaurants.asStateFlow()
     private val _loading = MutableStateFlow(false)
-
     val loading = _loading.asStateFlow()
-
     fun loadRestaurants() {
-
         viewModelScope.launch {
 
             _loading.value = true
